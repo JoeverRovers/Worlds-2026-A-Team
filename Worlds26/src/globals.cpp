@@ -1,0 +1,140 @@
+#include "globals.hpp"
+#include <math.h>
+#include <algorithm>
+#include <cmath>
+
+// --- Motor Definitions ---
+// Note: The negative port numbers indicate reversed motors.
+pros::MotorGroup leftMotors({-14, -15, -20}, pros::MotorGearset::blue);
+pros::MotorGroup rightMotors({11, 12, 13}, pros::MotorGearset::blue);
+
+pros::MotorGroup liftMotors({-2, 7}, pros::MotorGearset::blue);
+pros::Motor scoreMotor(21, pros::MotorGearset::blue);
+
+// --- Pneumatic Definitions ---
+pros::adi::DigitalOut descore('E');
+pros::adi::DigitalOut matchLoader('C');
+pros::adi::DigitalOut doubleParkPistons('F');
+pros::adi::DigitalOut blockerPistons('H');
+
+
+// --- Sensor Definitions ---
+pros::Distance leftSensor(4);
+pros::Distance rightSensor(3);
+pros::Distance frontSensor(8);
+pros::Distance backSensor(19);
+
+pros::Rotation r_enc(16);
+pros::Rotation h_enc(-18);
+
+pros::Imu imu(17);
+pros::Controller master(pros::E_CONTROLLER_MASTER);
+
+// --- PID Controller ---
+
+// --- Drivetrain & Odometry ---
+// Create the drivetrain object using your left and right motor groups.
+lemlib::Drivetrain drivetrain{
+    &leftMotors,                // left drivetrain motors
+    &rightMotors,               // right drivetrain motors
+    10.5,                       // track width
+    lemlib::Omniwheel::NEW_325, // wheel diameter (or type)
+    450,                        // wheel rpm
+    2                           // chase power
+};
+
+// Tracking wheels
+lemlib::TrackingWheel horizontal_tracking_wheel(&h_enc, lemlib::Omniwheel::NEW_2, 2.25);
+lemlib::TrackingWheel vertical_tracking_wheel(&r_enc, lemlib::Omniwheel::NEW_2, 0);
+
+// Odometry sensors struct
+lemlib::OdomSensors sensors{
+    &vertical_tracking_wheel, // vertical tracking wheel
+    nullptr,                  // second vertical wheel (unused)
+    nullptr,//&horizontal_tracking_wheel, // horizontal tracking wheel
+    nullptr,                  // second horizontal wheel (unused)
+    &imu                      // inertial sensor
+};
+
+
+// PID controller settings for lateral and angular movement
+lemlib::ControllerSettings lateralController(
+    6.67, // proportional gain (kP)
+    0.0001, // integral gain (kI)
+    9.3, // derivative gain (kD)
+    3, // anti windup
+    1, // small error range, in inches
+    100, // small error range timeout, in milliseconds
+    3, // large error range, in inches
+    500, // large error range timeout, in milliseconds
+    20 // maximum acceleration (slew)
+);
+
+lemlib::ControllerSettings angularController(
+    4.02, // proportional gain (kP)
+    0.0001, // integral gain (kI)
+    23.5, // derivative gain (kD)
+    3, // anti windup
+    1, // small error range, in inches
+    100, // small error range timeout, in milliseconds
+    3, // large error range, in inches
+    500, // large error range timeout, in milliseconds
+    20 // maximum acceleration (slew)
+);
+
+// Create the chassis using the drivetrain, controller settings, and sensors.
+lemlib::Chassis chassis(drivetrain, lateralController, angularController, sensors);
+
+// --- Sensor Data Array ---
+// Each sensorData element stores the sensor and its offsets.
+sensorData sensData[4] = { //sensor, centdist, linoffset, angoffset
+    { leftSensor, 4.0, -1.75, 270 },
+    { rightSensor, 4.0,  1.75, 90 },
+    { frontSensor, 6.5,  3.0, 0 },
+    { backSensor, 4.75, -5.0, 180 }
+};
+
+void intake() {
+    // holder.set_value(false);
+    liftMotors.move(-127);
+    scoreMotor.move(127);
+}
+
+void outtake() {
+    // holder.set_value(false);
+    liftMotors.move(100);
+    scoreMotor.move(-100);
+}
+
+void scoreMid() {
+    liftMotors.move(-70);
+    scoreMotor.move(-35);
+}
+
+void doublePark(bool isActivated) {
+    doubleParkPistons.set_value(isActivated);
+}
+
+void blocker(bool isActivated) {
+    blockerPistons.set_value(isActivated);
+}
+
+void intakeStop() {
+    // holder.set_value(false);
+    liftMotors.move(0);
+    scoreMotor.move(0);
+}
+
+void descoreActivate(bool isActivated){
+    descore.set_value(isActivated);
+}
+
+void matchLoaderActivate(bool isActivated){
+    matchLoader.set_value(isActivated);
+}
+
+void backUp(){
+    chassis.tank(40, 40);
+    pros::delay(200);
+    chassis.tank(0, 0);
+}

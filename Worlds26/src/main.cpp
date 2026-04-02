@@ -180,7 +180,7 @@ void opcontrol() {
     bool matchLoaderIsActivated = false;
     bool scorePistonsIsActivated = false;
     float scoreResetInitialTime = 0;
-    float scoreResetTime = 0.5f;
+    float scoreResetTime = 0.5f; //CHANGE THIS TO CHANGE THE TIME IT TAKES FOR THE SCORE PISTONS TO RE-ENGAGE AFTER SCORING.
     // chassis.setPose(20, -23, 230);
     chassis.setPose(46, -14.5, 180);    
     setPoleError(INT_MAX);

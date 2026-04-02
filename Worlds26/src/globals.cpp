@@ -16,6 +16,7 @@ pros::adi::DigitalOut descore('E');
 pros::adi::DigitalOut matchLoader('C');
 pros::adi::DigitalOut doubleParkPistons('F');
 pros::adi::DigitalOut blockerPistons('H');
+pros::adi::DigitalOut scorePistons('G'); //placeholder
 
 
 // --- Sensor Definitions ---
@@ -100,6 +101,12 @@ sensorData sensData[4] = { //sensor, centdist, linoffset, angoffset
 void intake() {
     // holder.set_value(false);
     liftMotors.move(-127);
+    scoreMotor.move(-50);
+}
+
+void score() {
+    // holder.set_value(false);
+    liftMotors.move(-127);
     scoreMotor.move(127);
 }
 
@@ -111,7 +118,7 @@ void outtake() {
 
 void scoreMid() {
     liftMotors.move(-70);
-    scoreMotor.move(-35);
+    scoreMotor.move(35);
 }
 
 void doublePark(bool isActivated) {
@@ -130,6 +137,10 @@ void intakeStop() {
 
 void descoreActivate(bool isActivated){
     descore.set_value(isActivated);
+}
+
+void scorePistonsActivate(bool isActivated){
+    scorePistons.set_value(isActivated);
 }
 
 void matchLoaderActivate(bool isActivated){

@@ -178,6 +178,9 @@ void opcontrol() {
     bool blockerIsActivated = false;
     bool doubleParkIsActivated = false;
     bool matchLoaderIsActivated = false;
+    bool scorePistonsIsActivated = false;
+    float scoreResetInitialTime = 0;
+    float scoreResetTime = 0.5f;
     // chassis.setPose(20, -23, 230);
     chassis.setPose(46, -14.5, 180);    
     setPoleError(INT_MAX);
@@ -194,14 +197,34 @@ void opcontrol() {
         } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
             blockerIsActivated = true;
             blocker(blockerIsActivated);
-            intake();
+            scorePistonsIsActivated = true;
+            scorePistonsActivate(scorePistonsIsActivated);
+            score();
         } else if(master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
             scoreMid();
+            scorePistonsIsActivated = false;
+            scorePistonsActivate(scorePistonsIsActivated);
         } else {
-            blockerIsActivated = false;
-            blocker(blockerIsActivated);
             intakeStop();
         }
+        if (!master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+            blockerIsActivated = false;
+            blocker(blockerIsActivated);
+        }
+        if (!scorePistonsIsActivated && !master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+            if (pros::millis() - scoreResetInitialTime >= scoreResetTime) {
+                scoreResetInitialTime = pros::millis();
+                scorePistonsIsActivated = true;
+                scorePistonsActivate(scorePistonsIsActivated);
+            }
+        } else {
+            scoreResetInitialTime = pros::millis();
+        }
+
+
+
+
+
         
         if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)){
             descore.set_value(false);

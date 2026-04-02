@@ -29,6 +29,7 @@ extern pros::Controller master;
 
 // --- Pneumatics ---
 extern pros::adi::DigitalOut descore;
+extern pros::adi::DigitalOut scorePistons;
 extern pros::adi::DigitalOut matchLoader;
 extern pros::adi::DigitalOut doubleParkPistons;
 extern pros::adi::DigitalOut blockerPistons;
@@ -63,5 +64,7 @@ extern void outtake();
 extern void blocker(bool isActivated);
 extern void scoreMid();
 extern void intakeStop();
+extern void score();
+extern void scorePistonsActivate(bool isActivated);
 
 #endif  // GLOBALS_HPP

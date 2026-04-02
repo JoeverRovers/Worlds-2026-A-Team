@@ -16,6 +16,7 @@
 #include "threads.hpp"
 #include "globals.hpp"
 #include "paths.hpp"
+#include "selection.hpp"
 
 
 
@@ -37,6 +38,7 @@ double targetPower = 0.0;
 double slewRate = 20.0;
 int deltaTime = 20;
 int rightX = 0;
+Selection selection;
 
 void updateSlewRate()
 {
@@ -81,9 +83,11 @@ void initialize()
 {
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate();     // calibrate sensors
-    screen();
+    selection.initialize();
+    selection.drawButtons();
     // amclTask();
     // distanceSensorTask2();
+
 
     // distanceSensorTask();
     leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
@@ -128,6 +132,21 @@ void competition_initialize()
 
 //Official autonomous code that runs in comp
 void autonomous() {
+    if (selection.selectedAuton == "SAWP") {
+        Paths::rightSAWP();
+    } else if (selection.selectedAuton == "L7") {
+        Paths::leftSeven();
+    } else if (selection.selectedAuton == "R7") {
+        Paths::rightPush();
+    } else if (selection.selectedAuton == "L4") {
+        Paths::leftPathRegionals();
+    } else if (selection.selectedAuton == "R4") {
+        Paths::rightPathRegionals();
+    } else if (selection.selectedAuton == "L43") {
+        Paths::leftSideElims();
+    } else if (selection.selectedAuton == "R43") {
+        Paths::rightSide();
+    }
     // chassis.setPose(47.5, 0, 0);
     // pros::delay(2938928398298392);
     // distanceSensorTask();
@@ -136,7 +155,7 @@ void autonomous() {
     
     // Paths::rightTry();
     // Paths::leftSeven();
-    Paths::leftSideElims();
+    //Paths::leftSideElims();
 
 
 

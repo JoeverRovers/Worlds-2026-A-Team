@@ -32,6 +32,7 @@ pros::Imu imu(17);
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 int selectedAuto = -1;
+std::string color = "";
 
 
 // --- PID Controller ---

@@ -7,6 +7,7 @@
 
 
 extern int selectedAuto;
+extern std::string color;
 // --- Motors ---
 extern pros::MotorGroup leftMotors;
 extern pros::MotorGroup rightMotors;

@@ -1,47 +1,73 @@
 #include "selection.hpp"
-#include "paths.hpp"
-#include "globals.hpp"
 #include "pros/screen.hpp"
 #include "pros/misc.hpp"
-#include "pros/adi.hpp"
+#include "main.h"
+
 
 void Selection::drawButtons() {
-    redButton.draw();
-    blueButton.draw();
+    // Black background
+    pros::screen::set_pen(0x000000);
+    pros::screen::fill_rect(0, 0, 480, 240);
+
+    for (const auto& btn : buttons) {
+        btn.draw();
+    }
 }
 
 void Selection::initialize() {
+    // Create 7 buttons (2 rows)
+    buttons = {
+        {10, 20, 140, 60, "SAWP", 0x444444},
+        {170, 20, 140, 60, "L7",   0x444444},
+        {330, 20, 140, 60, "R7",   0x444444},
+
+        {10, 95, 140, 60, "L4",   0x444444},
+        {170, 95, 140, 60, "R4",  0x444444},
+        {330, 95, 140, 60, "L43", 0x444444},
+        {10, 170, 140, 60, "R43", 0x444444}
+    };
+
     drawButtons();
 
-    while (Globals::color.empty()) {
+    while (selectedAuton.empty()) {
         pros::delay(20);
 
-        if (redButton.pressed()) {
-            Globals::color = "Red";
-        } else if (blueButton.pressed()) {
-            Globals::color = "Blue";
+        for (auto& btn : buttons) {
+            if (btn.pressed()) {
+                selectedAuton = btn.label;
+
+                // Highlight selected
+                btn.color = 0x00FF00;
+                drawButtons();
+
+                pros::delay(300); // debounce
+                break;
+            }
         }
     }
 
-    // Clear buttons
+    // Clear screen
     pros::screen::set_pen(0x000000);
-    pros::screen::fill_rect(redButton.x, redButton.y, redButton.x + redButton.w, redButton.y + redButton.h);
-    pros::screen::fill_rect(blueButton.x, blueButton.y, blueButton.x + blueButton.w, blueButton.y + blueButton.h);
+    pros::screen::fill_rect(0, 0, 480, 240);
 
-    // Show selected color
+    // Show selection
     pros::screen::set_pen(0xFFFFFF);
-    pros::screen::print(TEXT_MEDIUM, 10, 10, ("Selected: " + Globals::color).c_str());
+    pros::screen::print(pros::E_TEXT_LARGE, 20, 100, ("Selected: " + selectedAuton).c_str());
 }
 
 void Button::draw() const {
     pros::screen::set_pen(color);
     pros::screen::fill_rect(x, y, x + w, y + h);
+
     pros::screen::set_pen(0xFFFFFF);
-    pros::screen::print(TEXT_MEDIUM, x + 10, y + h / 2 - 5, label.c_str());
+    pros::screen::print(pros::E_TEXT_MEDIUM, x + 10, y + h / 2 - 8, label.c_str());
 }
 
 bool Button::pressed() const {
     auto t = pros::screen::touch_status();
-    if (t.press_count > t.release_count) return false;
-    return (t.x >= x && t.x <= x + w && t.y >= y && t.y <= y + h);
+
+    if (t.touch_status != pros::E_TOUCH_PRESSED) return false;
+
+    return (t.x >= x && t.x <= x + w &&
+            t.y >= y && t.y <= y + h);
 }

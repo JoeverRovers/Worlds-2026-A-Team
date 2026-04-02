@@ -6,7 +6,7 @@
 // All routines below assume that helper functions like ____ are defined in globals.hpp
 namespace Paths {
 
-void rightTry () {
+void rightSeven () {
     setPoleError(2.5);
     chassis.setPose(48, 13.5, 270);
     forceLocalize(sensData[0]);
@@ -113,7 +113,7 @@ void leftSeven() {
 
 
 
-void leftSideElims() {
+void leftFourThree() {
     setPoleError(2.5);
     chassis.setPose(48, -13.5, 270);
     forceLocalize(sensData[0]);
@@ -169,8 +169,17 @@ void leftSideElims() {
     //push
 }
 
+void rightFourThree() {
 
+}
 
+void leftFour() {
+
+}
+
+void rightFour() {
+    
+}
 
 
 void rightSAWP() {
@@ -241,38 +250,38 @@ void rightSAWP() {
     blocker(true);
 }
 
-void rightPush() {
-    chassis.setPose(47, 11, 270);
-    chassis.turnToHeading(300, 1000, {.minSpeed=20}, false);
-    // amclTask();
-    intake();
+// void rightPush() {
+//     chassis.setPose(47, 11, 270);
+//     chassis.turnToHeading(300, 1000, {.minSpeed=20}, false);
+//     // amclTask();
+//     intake();
 
-    chassis.moveToPoint(22, 22, 3000, {.forwards = true, .maxSpeed = 80, .minSpeed=20}, false);
-    pros::delay(100);
-    chassis.turnToHeading(225, 1000, {.minSpeed=20}, false);
-    chassis.moveToPoint(10, 10, 2000, {.forwards = false, .minSpeed=20}, false);
-    pros::delay(100);
-    scoreMid();
-    pros::delay(800);
+//     chassis.moveToPoint(22, 22, 3000, {.forwards = true, .maxSpeed = 80, .minSpeed=20}, false);
+//     pros::delay(100);
+//     chassis.turnToHeading(225, 1000, {.minSpeed=20}, false);
+//     chassis.moveToPoint(10, 10, 2000, {.forwards = false, .minSpeed=20}, false);
+//     pros::delay(100);
+//     scoreMid();
+//     pros::delay(800);
     
-    chassis.moveToPoint(48, 49, 2000, {.forwards = true, .minSpeed=20}, false);
-    pros::delay(100);
-    chassis.turnToHeading(270, 2000, {.minSpeed=20}, false);
-    pros::delay(100);
-    // chassis.moveToPoint(30.0, -48.0, 2000, {.forwards = false, .minSpeed=40}, false);
-    // pros::delay(100);
-    matchLoaderActivate(true);
-    pros::delay(100);
-    chassis.moveToPoint(60, 49.0, 2000, {.forwards = true, .minSpeed=60}, false);
+//     chassis.moveToPoint(48, 49, 2000, {.forwards = true, .minSpeed=20}, false);
+//     pros::delay(100);
+//     chassis.turnToHeading(270, 2000, {.minSpeed=20}, false);
+//     pros::delay(100);
+//     // chassis.moveToPoint(30.0, -48.0, 2000, {.forwards = false, .minSpeed=40}, false);
+//     // pros::delay(100);
+//     matchLoaderActivate(true);
+//     pros::delay(100);
+//     chassis.moveToPoint(60, 49.0, 2000, {.forwards = true, .minSpeed=60}, false);
 
-    pros::delay(800);
+//     pros::delay(800);
 
-    chassis.moveToPoint(30.0, 49.0, 2000, {.forwards = false, .minSpeed=40}, false);
-    pros::delay(100);
-    blocker(true);
-    //push
+//     chassis.moveToPoint(30.0, 49.0, 2000, {.forwards = false, .minSpeed=40}, false);
+//     pros::delay(100);
+//     blocker(true);
+//     //push
 
-}
+// }
 
 
 

@@ -137,15 +137,15 @@ void autonomous() {
     } else if (selection.selectedAuton == "L7") {
         Paths::leftSeven();
     } else if (selection.selectedAuton == "R7") {
-        Paths::rightPush();
+        Paths::rightSeven();
     } else if (selection.selectedAuton == "L4") {
-        Paths::leftPathRegionals();
+        Paths::leftFour();
     } else if (selection.selectedAuton == "R4") {
-        Paths::rightPathRegionals();
+        Paths::rightFour();
     } else if (selection.selectedAuton == "L43") {
-        Paths::leftSideElims();
+        Paths::leftFourThree();
     } else if (selection.selectedAuton == "R43") {
-        Paths::rightSide();
+        Paths::rightFourThree();
     }
     // chassis.setPose(47.5, 0, 0);
     // pros::delay(2938928398298392);

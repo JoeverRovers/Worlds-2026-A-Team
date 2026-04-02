@@ -5,6 +5,8 @@
 #include "PIDCore.hpp"
 #include "FieldParams.hpp"
 
+
+extern int selectedAuto;
 // --- Motors ---
 extern pros::MotorGroup leftMotors;
 extern pros::MotorGroup rightMotors;

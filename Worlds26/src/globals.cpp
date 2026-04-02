@@ -30,6 +30,9 @@ pros::Rotation h_enc(-18);
 pros::Imu imu(17);
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 
+int selectedAuto = -1;
+
+
 // --- PID Controller ---
 
 // --- Drivetrain & Odometry ---

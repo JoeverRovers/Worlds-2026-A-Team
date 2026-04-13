@@ -6,6 +6,7 @@
 // All routines below assume that helper functions like ____ are defined in globals.hpp
 namespace Paths {
 
+
 void rightSeven () {
     setPoleError(2.5);
     chassis.setPose(48, 13.5, 270);

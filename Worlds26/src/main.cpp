@@ -93,6 +93,7 @@ void initialize()
     leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
     rightMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
     liftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
+    chassis.moveToPoint(100, -14.5, 180); // set initial pose
 }
 
 /**

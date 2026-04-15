@@ -83,8 +83,8 @@ void initialize()
 {
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate();     // calibrate sensors
-    selection.initialize();
-    selection.drawButtons();
+    //selection.initialize();
+    //selection.drawButtons();
     // amclTask();
     // distanceSensorTask2();
 
@@ -201,6 +201,8 @@ void opcontrol() {
     bool scorePistonsIsActivated = false;
     float scoreResetInitialTime = 0;
     float scoreResetTime = 0.5f; //CHANGE THIS TO CHANGE THE TIME IT TAKES FOR THE SCORE PISTONS TO RE-ENGAGE AFTER SCORING.
+    float pistonInitialTime = 0;
+    float pistonActivationTime = 0.2f; //HOW LONG UNTIL PISTONS ACTIVATE AFTER SCORING MID
     // chassis.setPose(20, -23, 230);
     chassis.setPose(46, -14.5, 180);    
     setPoleError(INT_MAX);
@@ -222,6 +224,8 @@ void opcontrol() {
             score();
         } else if(master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
             scoreMid();
+            
+
             scorePistonsIsActivated = false;
             scorePistonsActivate(scorePistonsIsActivated);
         } else {

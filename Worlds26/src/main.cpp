@@ -93,6 +93,7 @@ void initialize()
     leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
     rightMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
     liftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
+    scoreMotor.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
     chassis.moveToPoint(100, -14.5, 180); // set initial pose
 }
 
@@ -201,6 +202,9 @@ void opcontrol() {
     bool scorePistonsIsActivated = false;
     float scoreResetInitialTime = 0;
     float scoreResetTime = 0.5f; //CHANGE THIS TO CHANGE THE TIME IT TAKES FOR THE SCORE PISTONS TO RE-ENGAGE AFTER SCORING.
+    float middleBufferTime = 0.2f; //CHANGE THIS TO CHANGE THE TIME WINDOW FOR THE MIDDLE BUTTON TO ACTIVATE SCORING
+    float middleBufferInitialTime = 0;
+    bool firstMiddlePress = false;
     // chassis.setPose(20, -23, 230);
     chassis.setPose(46, -14.5, 180);    
     setPoleError(INT_MAX);
@@ -210,6 +214,7 @@ void opcontrol() {
 
     while (true) {
         // forceLocalize(sensData[2]); // back sensor
+        float millis = pros::millis();
         if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
             intake();
         } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
@@ -221,7 +226,13 @@ void opcontrol() {
             scorePistonsActivate(scorePistonsIsActivated);
             score();
         } else if(master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
-            scoreMid();
+            if (!firstMiddlePress) {
+                firstMiddlePress = true;
+                middleBufferInitialTime = millis;
+            }
+            if (millis - middleBufferInitialTime >= middleBufferTime) {
+                scoreMid();
+            }
             scorePistonsIsActivated = false;
             scorePistonsActivate(scorePistonsIsActivated);
         } else {
@@ -232,16 +243,18 @@ void opcontrol() {
             blocker(blockerIsActivated);
         }
         if (!scorePistonsIsActivated && !master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-            if (pros::millis() - scoreResetInitialTime >= scoreResetTime) {
-                scoreResetInitialTime = pros::millis();
+            if (millis - scoreResetInitialTime >= scoreResetTime) {
+                scoreResetInitialTime = millis;
                 scorePistonsIsActivated = true;
                 scorePistonsActivate(scorePistonsIsActivated);
             }
         } else {
-            scoreResetInitialTime = pros::millis();
+            scoreResetInitialTime = millis;
         }
 
-
+        if (scorePistonsIsActivated) {
+            firstMiddlePress = false;
+        }
 
 
 

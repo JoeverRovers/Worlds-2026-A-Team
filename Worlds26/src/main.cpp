@@ -83,14 +83,9 @@ void initialize()
 {
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate();     // calibrate sensors
-<<<<<<< HEAD
-    //selection.initialize();
-    //selection.drawButtons();
-=======
     sunroof.set_value(true);
     // selection.initialize();
     // selection.drawButtons();
->>>>>>> dad4f61f288a829128ba30b9aeee9689271ab125
     // amclTask();
     // distanceSensorTask2();
 
@@ -209,13 +204,7 @@ void opcontrol() {
     bool scorePistonsIsActivated = false;
     bool midgoalActivated = false;
     float scoreResetInitialTime = 0;
-<<<<<<< HEAD
-    float scoreResetTime = 0.5f; //CHANGE THIS TO CHANGE THE TIME IT TAKES FOR THE SCORE PISTONS TO RE-ENGAGE AFTER SCORING.
-    float pistonInitialTime = 0;
-    float pistonActivationTime = 0.2f; //HOW LONG UNTIL PISTONS ACTIVATE AFTER SCORING MID
-=======
     float scoreResetTime = 1000.5f; //CHANGE THIS TO CHANGE THE TIME IT TAKES FOR THE SCORE PISTONS TO RE-ENGAGE AFTER SCORING.
->>>>>>> dad4f61f288a829128ba30b9aeee9689271ab125
     // chassis.setPose(20, -23, 230);
     chassis.setPose(46, -14.5, 180);    
     setPoleError(INT_MAX);
@@ -237,11 +226,6 @@ void opcontrol() {
             scorePistonsActivate(scorePistonsIsActivated);
             score();
         } else if(master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
-<<<<<<< HEAD
-            scoreMid();
-            
-
-=======
             if (!firstMiddlePress) {
                 firstMiddlePress = true;
                 middleBufferInitialTime = millis;
@@ -249,7 +233,6 @@ void opcontrol() {
             if (millis - middleBufferInitialTime >= middleBufferTime) {
                 scoreMid();
             }
->>>>>>> dad4f61f288a829128ba30b9aeee9689271ab125
             scorePistonsIsActivated = false;
             scorePistonsActivate(scorePistonsIsActivated);
         } else {

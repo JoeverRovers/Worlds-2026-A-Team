@@ -9,7 +9,7 @@ namespace Paths {
 
 void rightSeven () {
     setPoleError(2.5);
-    chassis.setPose(48, 13.5, 270);
+    chassis.setPose(46, 15.5, 270);
     forceLocalize(sensData[0]);
     forceLocalize(sensData[3]);
 
@@ -54,36 +54,35 @@ void rightSeven () {
 
 void leftSeven() {
     setPoleError(2.5);
-    chassis.setPose(46, -9, 242);
+    chassis.setPose(46, -13, 270);
     forceLocalize(sensData[0]);
-    forceLocalize(sensData[3]);
 
     intake();
 
-    chassis.moveToPose(21, -21, 220, 3000, {.minSpeed=70, .earlyExitRange = 2}, true);
+    chassis.moveToPose(24, -20, 220, 3000, {.minSpeed=70, .earlyExitRange = 2}, true);
     chassis.waitUntil(17);
     matchLoaderActivate(true);
 
     chassis.moveToPoint(43, -46.8, 3000, {.forwards = true, .minSpeed=60, .earlyExitRange=5}, true);
-    chassis.turnToHeading(90, 2000, {.minSpeed=20, .earlyExitRange=5}, false);
+    chassis.turnToHeading(90, 2000, {.minSpeed=20}, false);
     pros::delay(100);
     forceLocalize(sensData[1]);
-    forceLocalize(sensData[2]);
+    // forceLocalize(sensData[2]);
     // chassis.moveToPoint(30.0, -48.0, 2000, {.forwards = false, .minSpeed=40}, false);
     // pros::delay(100);
-
+    
     matchLoaderActivate(true);
     chassis.moveToPoint(59.8, -48.3, 1000, {.forwards = true, .maxSpeed=70}, false);
     chassis.moveToPoint(60.1, -48.3, 200, {.forwards = true, .maxSpeed=70}, false);
     chassis.waitUntilDone();
     forceLocalize(sensData[1]);
     forceLocalize(sensData[2]);
+    chassis.turnToHeading(90, 1000, {.minSpeed=20}, false);
 
     chassis.moveToPoint(27, -48.5, 2000, {.forwards = false, .minSpeed=60}, false);
     outtake();
     pros::delay(100);
-    intake();
-    blocker(true);
+    score();
     matchLoaderActivate(false);
     pros::delay(1800);
     forceLocalize(sensData[1]);
@@ -91,14 +90,14 @@ void leftSeven() {
 
     // leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
     // rightMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-    chassis.moveToPoint(45, -59.6, 3000, {.forwards = true, .minSpeed=20, .earlyExitRange=2}, false);
-    chassis.turnToHeading(95, 1000, {.minSpeed=20, .earlyExitRange=2}, false);
-    chassis.moveToPoint(14, -58.4, 2000, {.forwards = false, .minSpeed=20}, false);
+    chassis.moveToPoint(45, -41.6, 3000, {.forwards = true, .minSpeed=20, .earlyExitRange=2}, false);
+    chassis.turnToHeading(85, 1000, {.minSpeed=20, .earlyExitRange=2}, false);
+    chassis.moveToPoint(14, -41.4, 2000, {.forwards = false, .minSpeed=20}, false);
     chassis.waitUntilDone();
     leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
     rightMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-    forceLocalize(sensData[1]);
-    forceLocalize(sensData[2]);
+    // forceLocalize(sensData[1]);
+    // forceLocalize(sensData[2]);
     //push
 }
 

@@ -135,29 +135,34 @@ void competition_initialize()
 
 //Official autonomous code that runs in comp
 void autonomous() {
-    if (selection.selectedAuton == "SAWP") {
-        Paths::rightSAWP();
-    } else if (selection.selectedAuton == "L7") {
-        Paths::leftSeven();
-    } else if (selection.selectedAuton == "R7") {
-        Paths::rightSeven();
-    } else if (selection.selectedAuton == "L4") {
-        Paths::leftFour();
-    } else if (selection.selectedAuton == "R4") {
-        Paths::rightFour();
-    } else if (selection.selectedAuton == "L43") {
-        Paths::leftFourThree();
-    } else if (selection.selectedAuton == "R43") {
-        Paths::rightFourThree();
-    }
-    // chassis.setPose(47.5, 0, 0);
-    // pros::delay(2938928398298392);
+    // if (selection.selectedAuton == "SAWP") {
+    //     Paths::rightSAWP();
+    // } else if (selection.selectedAuton == "L7") {
+    //     Paths::leftSeven();
+    // } else if (selection.selectedAuton == "R7") {
+    //     Paths::rightSeven();
+    // } else if (selection.selectedAuton == "L4") {
+    //     Paths::leftFour();
+    // } else if (selection.selectedAuton == "R4") {
+    //     Paths::rightFour();
+    // } else if (selection.selectedAuton == "L43") {
+    //     Paths::leftFourThree();
+    // } else if (selection.selectedAuton == "R43") {
+    //     Paths::rightFourThree();
+    // }
+    // chassis.setPose(0, 0, 0);
+    // chassis.moveToPoint(0, 24, 10000000);
+    // chassis.turnToHeading(90, 1000000);
     // distanceSensorTask();
     // Paths::autonSkills();
     
     
+
+
+
+
     // Paths::rightTry();
-    // Paths::leftSeven();
+    Paths::leftSeven();
     //Paths::leftSideElims();
 
 
@@ -205,6 +210,12 @@ void opcontrol() {
     bool midgoalActivated = false;
     float scoreResetInitialTime = 0;
     float scoreResetTime = 1000.5f; //CHANGE THIS TO CHANGE THE TIME IT TAKES FOR THE SCORE PISTONS TO RE-ENGAGE AFTER SCORING.
+    float middleBufferTime = 0.2f; //CHANGE THIS TO CHANGE THE TIME WINDOW FOR THE MIDDLE BUTTON TO ACTIVATE SCORING
+    float middleBufferInitialTime = 0;
+    bool firstMiddlePress = false;
+
+
+
     // chassis.setPose(20, -23, 230);
     chassis.setPose(46, -14.5, 180);    
     setPoleError(INT_MAX);

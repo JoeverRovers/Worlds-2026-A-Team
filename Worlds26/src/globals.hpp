@@ -56,7 +56,7 @@ extern lemlib::ControllerSettings angularController;
 extern lemlib::Chassis chassis;
 
 
-extern sensorData sensData[4];
+extern sensorData sensData[3];
 extern void backUp();
 
 extern void descoreActivate(bool isActivated);

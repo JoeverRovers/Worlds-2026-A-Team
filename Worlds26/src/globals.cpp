@@ -20,17 +20,18 @@ pros::adi::DigitalOut sunroof('A');
 pros::adi::DigitalOut blockerPistons('H');
 pros::adi::DigitalOut scorePistons('E'); //placeholder
 
+// eason wang is athleticer than chris
 
 // --- Sensor Definitions ---
-pros::Distance leftSensor(4);
-pros::Distance rightSensor(3);
-pros::Distance frontSensor(8);
-pros::Distance backSensor(19);
+pros::Distance leftSensor(8);
+pros::Distance rightSensor(17);
+pros::Distance frontSensor(9);
+// pros::Distance backSensor(19);
 
-pros::Rotation r_enc(16);
+pros::Rotation r_enc(-5);
 pros::Rotation h_enc(-18);
 
-pros::Imu imu(17);
+pros::Imu imu(10);
 pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 int selectedAuto = -1;
@@ -52,7 +53,7 @@ lemlib::Drivetrain drivetrain{
 
 // Tracking wheels
 lemlib::TrackingWheel horizontal_tracking_wheel(&h_enc, lemlib::Omniwheel::NEW_2, 2.25);
-lemlib::TrackingWheel vertical_tracking_wheel(&r_enc, lemlib::Omniwheel::NEW_2, 0);
+lemlib::TrackingWheel vertical_tracking_wheel(&r_enc, lemlib::Omniwheel::NEW_275, 0);
 
 // Odometry sensors struct
 lemlib::OdomSensors sensors{
@@ -94,11 +95,10 @@ lemlib::Chassis chassis(drivetrain, lateralController, angularController, sensor
 
 // --- Sensor Data Array ---
 // Each sensorData element stores the sensor and its offsets.
-sensorData sensData[4] = { //sensor, centdist, linoffset, angoffset
-    { leftSensor, 4.0, -1.75, 270 },
-    { rightSensor, 4.0,  1.75, 90 },
-    { frontSensor, 6.5,  3.0, 0 },
-    { backSensor, 4.75, -5.0, 180 }
+sensorData sensData[3] = { //sensor, centdist, linoffset, angoffset
+    { leftSensor, 5.0, -1.5, 270 },
+    { rightSensor, 5.0,  1.5, 90 },
+    { frontSensor, 6.5,  3.0, 0 }
 };
 
 void intake() {

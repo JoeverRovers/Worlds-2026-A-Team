@@ -59,7 +59,7 @@ void leftSeven() {
 
     intake();
 
-    chassis.moveToPose(24, -20, 220, 3000, {.minSpeed=70, .earlyExitRange = 2}, true);
+    chassis.moveToPose(26, -20, 220, 3000, {.minSpeed=70, .earlyExitRange = 2}, true);
     chassis.waitUntil(17);
     matchLoaderActivate(true);
 

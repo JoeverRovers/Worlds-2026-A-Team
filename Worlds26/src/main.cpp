@@ -83,8 +83,14 @@ void initialize()
 {
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate();     // calibrate sensors
+<<<<<<< HEAD
     //selection.initialize();
     //selection.drawButtons();
+=======
+    sunroof.set_value(true);
+    // selection.initialize();
+    // selection.drawButtons();
+>>>>>>> dad4f61f288a829128ba30b9aeee9689271ab125
     // amclTask();
     // distanceSensorTask2();
 
@@ -92,8 +98,9 @@ void initialize()
     // distanceSensorTask();
     leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
     rightMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
-    liftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
-    chassis.moveToPoint(100, -14.5, 180); // set initial pose
+    liftMotor.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
+    scoreMotor.set_brake_mode(pros::E_MOTOR_BRAKE_BRAKE);
+    // chassis.moveToPoint(100, -14.5, 180); // set initial pose
 }
 
 /**
@@ -194,15 +201,21 @@ void autonomous() {
 
 // teleop
 void opcontrol() {
+    sunroof.set_value(false);
     bool descoreIsActivated = false;
     bool blockerIsActivated = false;
-    bool doubleParkIsActivated = false;
+    bool sunroofDown = false;
     bool matchLoaderIsActivated = false;
     bool scorePistonsIsActivated = false;
+    bool midgoalActivated = false;
     float scoreResetInitialTime = 0;
+<<<<<<< HEAD
     float scoreResetTime = 0.5f; //CHANGE THIS TO CHANGE THE TIME IT TAKES FOR THE SCORE PISTONS TO RE-ENGAGE AFTER SCORING.
     float pistonInitialTime = 0;
     float pistonActivationTime = 0.2f; //HOW LONG UNTIL PISTONS ACTIVATE AFTER SCORING MID
+=======
+    float scoreResetTime = 1000.5f; //CHANGE THIS TO CHANGE THE TIME IT TAKES FOR THE SCORE PISTONS TO RE-ENGAGE AFTER SCORING.
+>>>>>>> dad4f61f288a829128ba30b9aeee9689271ab125
     // chassis.setPose(20, -23, 230);
     chassis.setPose(46, -14.5, 180);    
     setPoleError(INT_MAX);
@@ -212,6 +225,7 @@ void opcontrol() {
 
     while (true) {
         // forceLocalize(sensData[2]); // back sensor
+        float millis = pros::millis();
         if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
             intake();
         } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
@@ -223,9 +237,19 @@ void opcontrol() {
             scorePistonsActivate(scorePistonsIsActivated);
             score();
         } else if(master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
+<<<<<<< HEAD
             scoreMid();
             
 
+=======
+            if (!firstMiddlePress) {
+                firstMiddlePress = true;
+                middleBufferInitialTime = millis;
+            }
+            if (millis - middleBufferInitialTime >= middleBufferTime) {
+                scoreMid();
+            }
+>>>>>>> dad4f61f288a829128ba30b9aeee9689271ab125
             scorePistonsIsActivated = false;
             scorePistonsActivate(scorePistonsIsActivated);
         } else {
@@ -236,16 +260,18 @@ void opcontrol() {
             blocker(blockerIsActivated);
         }
         if (!scorePistonsIsActivated && !master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-            if (pros::millis() - scoreResetInitialTime >= scoreResetTime) {
-                scoreResetInitialTime = pros::millis();
+            if (millis - scoreResetInitialTime >= scoreResetTime) {
+                scoreResetInitialTime = millis;
                 scorePistonsIsActivated = true;
                 scorePistonsActivate(scorePistonsIsActivated);
             }
         } else {
-            scoreResetInitialTime = pros::millis();
+            scoreResetInitialTime = millis;
         }
 
-
+        if (scorePistonsIsActivated) {
+            firstMiddlePress = false;
+        }
 
 
 
@@ -255,23 +281,34 @@ void opcontrol() {
         } else {
             descore.set_value(true);
         }
-        if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)){
+        if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)){
             matchLoaderIsActivated = !matchLoaderIsActivated;
             matchLoaderActivate(matchLoaderIsActivated);
         }
-        // if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)){
-        //     forceLocalize(sensData[2]); // front sensor
-        // }
+        if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)){
+            midgoalActivated = !midgoalActivated;
+            midgoal.set_value(midgoalActivated);
+        }
+        if(master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)){
+            descore2.set_value(true);
+        } else {
+            descore2.set_value(false);
+        }
+
+        if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)){
+            sunroofDown = !sunroofDown;
+            sunroof.set_value(sunroofDown);
+        }
         // if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)){
         //     forceLocalize(sensData[1]); // right sensor
         // }
         // if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)){
         //     forceLocalize(sensData[0]); // left sensor
         // }
-        if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)){
-            doubleParkIsActivated = !doubleParkIsActivated;
-            doublePark(doubleParkIsActivated);
-        }
+        // if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)){
+        //     doubleParkIsActivated = !doubleParkIsActivated;
+        //     doublePark(doubleParkIsActivated);
+        // }
 
         targetPower = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
         updateSlewRate();

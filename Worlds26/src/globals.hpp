@@ -11,7 +11,7 @@ extern std::string color;
 // --- Motors ---
 extern pros::MotorGroup leftMotors;
 extern pros::MotorGroup rightMotors;
-extern pros::MotorGroup liftMotors;
+extern pros::Motor liftMotor;
 extern pros::Motor scoreMotor;
 
 // --- Sensors ---
@@ -30,10 +30,12 @@ extern pros::Controller master;
 
 // --- Pneumatics ---
 extern pros::adi::DigitalOut descore;
+extern pros::adi::DigitalOut descore2;
 extern pros::adi::DigitalOut scorePistons;
 extern pros::adi::DigitalOut matchLoader;
-extern pros::adi::DigitalOut doubleParkPistons;
+extern pros::adi::DigitalOut sunroof;
 extern pros::adi::DigitalOut blockerPistons;
+extern pros::adi::DigitalOut midgoal;
 
 // --- Drivetrain & Odometry ---
 // Drivetrain

@@ -5,18 +5,20 @@
 
 // --- Motor Definitions ---
 // Note: The negative port numbers indicate reversed motors.
-pros::MotorGroup leftMotors({-14, -15, -20}, pros::MotorGearset::blue);
-pros::MotorGroup rightMotors({11, 12, 13}, pros::MotorGearset::blue);
+pros::MotorGroup leftMotors({1, -2,- 3}, pros::MotorGearset::blue);
+pros::MotorGroup rightMotors({12, 15, -16}, pros::MotorGearset::blue);
 
-pros::MotorGroup liftMotors({-2, 7}, pros::MotorGearset::blue);
-pros::Motor scoreMotor(21, pros::MotorGearset::blue);
+pros::Motor liftMotor(11, pros::MotorGearset::blue);
+pros::Motor scoreMotor(4, pros::MotorGearset::blue);
 
 // --- Pneumatic Definitions ---
-pros::adi::DigitalOut descore('E');
-pros::adi::DigitalOut matchLoader('C');
-pros::adi::DigitalOut doubleParkPistons('F');
+pros::adi::DigitalOut descore('D');
+pros::adi::DigitalOut descore2('B');
+pros::adi::DigitalOut midgoal('D');
+pros::adi::DigitalOut matchLoader('G');
+pros::adi::DigitalOut sunroof('A');
 pros::adi::DigitalOut blockerPistons('H');
-pros::adi::DigitalOut scorePistons('G'); //placeholder
+pros::adi::DigitalOut scorePistons('E'); //placeholder
 
 
 // --- Sensor Definitions ---
@@ -101,30 +103,30 @@ sensorData sensData[4] = { //sensor, centdist, linoffset, angoffset
 
 void intake() {
     // holder.set_value(false);
-    liftMotors.move(-127);
-    scoreMotor.move(-50);
+    liftMotor.move(127);
+    scoreMotor.move(30);
 }
 
 void score() {
     // holder.set_value(false);
-    liftMotors.move(-127);
-    scoreMotor.move(127);
+    liftMotor.move(127);
+    scoreMotor.move(-127);
 }
 
 void outtake() {
     // holder.set_value(false);
-    liftMotors.move(100);
-    scoreMotor.move(-100);
+    liftMotor.move(-100);
+    scoreMotor.move(100);
 }
 
 void scoreMid() {
-    liftMotors.move(-70);
-    scoreMotor.move(35);
+    liftMotor.move(127);
+    scoreMotor.move(-127);
 }
 
-void doublePark(bool isActivated) {
-    doubleParkPistons.set_value(isActivated);
-}
+// void doublePark(bool isActivated) {
+//     doubleParkPistons.set_value(isActivated);
+// }
 
 void blocker(bool isActivated) {
     blockerPistons.set_value(isActivated);
@@ -132,7 +134,7 @@ void blocker(bool isActivated) {
 
 void intakeStop() {
     // holder.set_value(false);
-    liftMotors.move(0);
+    liftMotor.move(0);
     scoreMotor.move(0);
 }
 

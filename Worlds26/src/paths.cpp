@@ -131,7 +131,7 @@ void leftFourThree() {
     chassis.turnToPoint(10, -10, 1000, {.forwards=false}, false);
     matchLoaderActivate(false);
     chassis.moveToPoint(9, -10, 3000, {.forwards = false}, false);
-    liftMotors.move(-127);
+    liftMotor.move(-127);
     scoreMotor.move(-90);
     pros::delay(1100);
     
@@ -353,7 +353,7 @@ void autonSkills() {
     pros::delay(200);
 
     // Score middle goal
-    liftMotors.move(-60);
+    liftMotor.move(-60);
     scoreMotor.move(-24);
     pros::delay(700);
     
@@ -606,7 +606,7 @@ void autonSkills() {
 //     intakeStop();
 //     // 11.6 9.9
 //     chassis.moveToPoint(11, 11, 1000, {.forwards = true, .maxSpeed=80, .minSpeed=5}, false);
-//     liftMotors.move(100);
+//     liftMotor.move(100);
 //     pros::delay(502039020);
 //     // 18.4 12.8 180
 //     chassis.moveToPoint(24, 24, 2000, {.forwards = false, .minSpeed=5, .earlyExitRange=5}, false);

@@ -67,21 +67,21 @@ lemlib::OdomSensors sensors{
 
 // PID controller settings for lateral and angular movement
 lemlib::ControllerSettings lateralController(
-    8, // proportional gain (kP)
-    0, // integral gain (kI)
-    0, // derivative gain (kD)
-    0, // anti windup
-    0, // small error range, in inches
-    0, // small error range timeout, in milliseconds
-    0, // large error range, in inches
-    0, // large error range timeout, in milliseconds
-    0 // maximum acceleration (slew)
+    8.75, // proportional gain (kP)
+    0.001, // integral gain (kI)
+    14, // derivative gain (kD)
+    3, // anti windup
+    1, // small error range, in inches
+    100, // small error range timeout, in milliseconds
+    3, // large error range, in inches
+    500, // large error range timeout, in milliseconds
+    15 // maximum acceleration (slew)
 );
 
 lemlib::ControllerSettings angularController(
-    4.2, // proportional gain (kP)
+    4, // proportional gain (kP)
     0.001, // integral gain (kI)
-    28.8, // derivative gain (kD)
+    29, // derivative gain (kD)
     3, // anti windup
     1, // small error range, in inches
     100, // small error range timeout, in milliseconds

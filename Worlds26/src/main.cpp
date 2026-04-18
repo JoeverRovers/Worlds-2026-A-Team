@@ -93,7 +93,7 @@ void initialize()
     // selection.drawButtons();
     // amclTask();
     // distanceSensorTask2();
-    screen();
+    //screen();
 
     // distanceSensorTask();
     leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
@@ -167,7 +167,8 @@ void autonomous() {
 
 
     // Paths::rightTry();
-    Paths::leftFour();
+    //Paths::leftFour();
+    Paths::leftSeven();
     //Paths::leftSideElims();
 
 

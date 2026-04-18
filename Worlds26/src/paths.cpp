@@ -176,6 +176,12 @@ void rightFourThree() {
 void leftFour() {
     chassis.setPose(0,0,0);
     chassis.moveToPoint(0,24,10000);
+    chassis.turnToHeading(90, 10000);
+    chassis.moveToPoint(24,24,10000);
+    chassis.turnToHeading(180, 10000);
+    chassis.moveToPoint(24,0,10000);
+    chassis.turnToHeading(270, 10000);
+    chassis.moveToPoint(0,0,10000);
 }
 
 void rightFour() {

@@ -45,7 +45,7 @@ std::string color = "";
 lemlib::Drivetrain drivetrain{
     &leftMotors,                // left drivetrain motors
     &rightMotors,               // right drivetrain motors
-    10.5,                       // track width
+    11,                       // track width
     lemlib::Omniwheel::NEW_325, // wheel diameter (or type)
     450,                        // wheel rpm
     2                           // chase power
@@ -67,21 +67,21 @@ lemlib::OdomSensors sensors{
 
 // PID controller settings for lateral and angular movement
 lemlib::ControllerSettings lateralController(
-    6.67, // proportional gain (kP)
-    0.0001, // integral gain (kI)
-    9.3, // derivative gain (kD)
-    3, // anti windup
-    1, // small error range, in inches
-    100, // small error range timeout, in milliseconds
-    3, // large error range, in inches
-    500, // large error range timeout, in milliseconds
-    20 // maximum acceleration (slew)
+    8, // proportional gain (kP)
+    0, // integral gain (kI)
+    0, // derivative gain (kD)
+    0, // anti windup
+    0, // small error range, in inches
+    0, // small error range timeout, in milliseconds
+    0, // large error range, in inches
+    0, // large error range timeout, in milliseconds
+    0 // maximum acceleration (slew)
 );
 
 lemlib::ControllerSettings angularController(
-    4.02, // proportional gain (kP)
-    0.0001, // integral gain (kI)
-    23.5, // derivative gain (kD)
+    4.2, // proportional gain (kP)
+    0.001, // integral gain (kI)
+    28.8, // derivative gain (kD)
     3, // anti windup
     1, // small error range, in inches
     100, // small error range timeout, in milliseconds

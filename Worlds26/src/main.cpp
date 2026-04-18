@@ -38,7 +38,7 @@ double targetPower = 0.0;
 double slewRate = 20.0;
 int deltaTime = 20;
 int rightX = 0;
-Selection selection;
+// Selection selection;/
 
 void updateSlewRate()
 {
@@ -88,7 +88,7 @@ void initialize()
     // selection.drawButtons();
     // amclTask();
     // distanceSensorTask2();
-
+    screen();
 
     // distanceSensorTask();
     leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
@@ -162,7 +162,7 @@ void autonomous() {
 
 
     // Paths::rightTry();
-    Paths::leftSeven();
+    Paths::leftFour();
     //Paths::leftSideElims();
 
 

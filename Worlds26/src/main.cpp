@@ -52,6 +52,11 @@ void updateSlewRate()
 void screen()
 {
     pros::Task screenTask([](){
+        // int i = 0;
+        // while(true){
+        //     pros::lcd::print(0, "cnt %d", i++);
+        //     pros::delay(500);
+        // }
         while (true)
         {
             pros::lcd::print(0, "X: %f", chassis.getPose().x); // x
@@ -67,7 +72,7 @@ void screen()
             //     master.print(0, 0, "HOLD");
             // }
             // delay to save resources
-            pros::delay(20);
+            pros::delay(50);
         }
     });
 }

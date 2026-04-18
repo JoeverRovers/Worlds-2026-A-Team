@@ -29,7 +29,7 @@ pros::Distance frontSensor(9);
 // pros::Distance backSensor(19);
 
 pros::Rotation r_enc(-5);
-pros::Rotation h_enc(-18);
+// pros::Rotation h_enc(-18);
 
 pros::Imu imu(10);
 pros::Controller master(pros::E_CONTROLLER_MASTER);
@@ -52,7 +52,7 @@ lemlib::Drivetrain drivetrain{
 };
 
 // Tracking wheels
-lemlib::TrackingWheel horizontal_tracking_wheel(&h_enc, lemlib::Omniwheel::NEW_2, 2.25);
+// lemlib::TrackingWheel horizontal_tracking_wheel(&h_enc, lemlib::Omniwheel::NEW_2, 2.25);
 lemlib::TrackingWheel vertical_tracking_wheel(&r_enc, lemlib::Omniwheel::NEW_275, 0);
 
 // Odometry sensors struct

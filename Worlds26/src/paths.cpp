@@ -234,7 +234,7 @@ void rightSAWP() {
     forceLocalize(sensData[2]);
 
     scorePistons.set_value(true);
-    chassis.moveToPoint(29.5, 48.7, 2000, {.forwards = false, .minSpeed=60}, false);
+    chassis.moveToPoint(29.5, 48.25, 2000, {.forwards = false, .minSpeed=60}, false);
     forceLocalize(sensData[0]);
     forceLocalize(sensData[2]);
     score();

@@ -69,5 +69,7 @@ extern void scoreMid();
 extern void intakeStop();
 extern void score();
 extern void scorePistonsActivate(bool isActivated);
+extern void forceAlign(float angle);
+extern void antiJamScore(int time);
 
 #endif  // GLOBALS_HPP

@@ -155,3 +155,34 @@ void backUp(){
     pros::delay(200);
     chassis.tank(0, 0);
 }
+
+void forceAlign(float angle) { //EXPERIMENTAL
+    float start = pros::millis();
+    float heading = imu.get_heading();
+    while (pros::millis() - start < 200 && abs(angle-heading) > 5) {
+        float heading = imu.get_heading();
+        if (heading > angle + 5) {
+            chassis.tank(0,127);
+        } else if (heading < angle - 5) {
+            chassis.tank(127,0);
+        }
+        pros::delay(20);
+    }
+    chassis.tank(127,127);
+    pros::delay(200);
+    chassis.tank(0,0);
+}
+
+void antiJamScore(int time) { //EXPERIMENTAL
+    float start = pros::millis();
+    while (pros::millis() - start < time) {
+        score();
+        if (abs(liftMotor.get_actual_velocity()) < 5) {
+            outtake();
+            start += 100;
+            pros::delay(100);
+        }
+        pros::delay(20);
+
+    }
+}

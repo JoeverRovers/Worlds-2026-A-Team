@@ -53,7 +53,7 @@ lemlib::Drivetrain drivetrain{
 
 // Tracking wheels
 // lemlib::TrackingWheel horizontal_tracking_wheel(&h_enc, lemlib::Omniwheel::NEW_2, 2.25);
-lemlib::TrackingWheel vertical_tracking_wheel(&r_enc, lemlib::Omniwheel::NEW_275, 0);
+lemlib::TrackingWheel vertical_tracking_wheel(&r_enc, lemlib::Omniwheel::NEW_275, -1.5);
 
 // Odometry sensors struct
 lemlib::OdomSensors sensors{
@@ -81,13 +81,13 @@ lemlib::ControllerSettings lateralController(
 lemlib::ControllerSettings angularController(
     4, // proportional gain (kP)
     0.001, // integral gain (kI)
-    29, // derivative gain (kD)
+    30, // derivative gain (kD)
     3, // anti windup
     1, // small error range, in inches
     100, // small error range timeout, in milliseconds
     3, // large error range, in inches
     500, // large error range timeout, in milliseconds
-    20 // maximum acceleration (slew)
+    15 // maximum acceleration (slew)
 );
 
 // Create the chassis using the drivetrain, controller settings, and sensors.

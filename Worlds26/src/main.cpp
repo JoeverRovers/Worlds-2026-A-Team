@@ -172,6 +172,7 @@ void autonomous() {
     //Paths::leftSideElims();
     // Paths::rightSeven();
     Paths::rightSAWP();
+    //Paths::leftFour();
 
 
     // leftPathRegionals();

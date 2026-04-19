@@ -93,7 +93,7 @@ void initialize()
     // selection.drawButtons();
     // amclTask();
     // distanceSensorTask2();
-    //screen();
+    // screen();
 
     // distanceSensorTask();
     leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
@@ -167,19 +167,13 @@ void autonomous() {
 
 
     // Paths::rightTry();
-    //Paths::leftFour();
-    Paths::leftSeven();
+    // Paths::leftFourThree();
+    // Paths::leftSeven();
     //Paths::leftSideElims();
+    // Paths::rightSeven();
+    Paths::rightSAWP();
 
 
-
-
-
-
-
-
-
-    // Paths::rightSAWP();
     // leftPathRegionals();
     // Paths::rightPathRegionals();
     // Paths::rightPush();
@@ -223,7 +217,7 @@ void opcontrol() {
 
 
     // chassis.setPose(20, -23, 230);
-    chassis.setPose(46, -14.5, 180);    
+    chassis.setPose(46, -14.5, 90);    
     setPoleError(INT_MAX);
     //amclTask();
     leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);

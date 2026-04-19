@@ -289,9 +289,10 @@ void opcontrol() {
             descore2.set_value(false);
         }
 
-        if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)){
-            sunroofDown = !sunroofDown;
-            sunroof.set_value(sunroofDown);
+        if(master.get_digital(pros::E_CONTROLLER_DIGITAL_UP)){
+            sunroof.set_value(true);
+        } else {
+            sunroof.set_value(false);
         }
         // if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)){
         //     forceLocalize(sensData[1]); // right sensor

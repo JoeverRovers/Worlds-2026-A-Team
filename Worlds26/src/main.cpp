@@ -89,6 +89,10 @@ void initialize()
     pros::lcd::initialize(); // initialize brain screen
     chassis.calibrate();     // calibrate sensors
     sunroof.set_value(true);
+    descore.set_value(false);
+    descore2.set_value(false);
+    odomLift.set_value(false);
+    matchLoader.set_value(false);
     // selection.initialize();
     // selection.drawButtons();
     // amclTask();
@@ -167,13 +171,13 @@ void autonomous() {
 
 
     // Paths::rightTry();
-    // Paths::leftFourThree();
-    // Paths::leftSeven();
+    Paths::leftFourThree();
+    //Paths::leftSeven();
     //Paths::leftSideElims();
     // Paths::rightSeven();
-    Paths::rightSAWP();
+    //Paths::rightSAWP();
     //Paths::leftFour();
-
+    //Paths::rightFourThree();
 
     // leftPathRegionals();
     // Paths::rightPathRegionals();
@@ -202,9 +206,9 @@ void autonomous() {
 
 // teleop
 void opcontrol() {
+    odomLift.set_value(true);
     sunroof.set_value(false);
     bool descoreIsActivated = false;
-    bool blockerIsActivated = false;
     bool sunroofDown = false;
     bool matchLoaderIsActivated = false;
     bool scorePistonsIsActivated = false;
@@ -232,8 +236,7 @@ void opcontrol() {
         } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
             outtake();
         } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-            blockerIsActivated = true;
-            blocker(blockerIsActivated);
+
             scorePistonsIsActivated = true;
             scorePistonsActivate(scorePistonsIsActivated);
             score();
@@ -250,10 +253,7 @@ void opcontrol() {
         } else {
             intakeStop();
         }
-        if (!master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-            blockerIsActivated = false;
-            blocker(blockerIsActivated);
-        }
+
         if (!scorePistonsIsActivated && !master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
             if (millis - scoreResetInitialTime >= scoreResetTime) {
                 scoreResetInitialTime = millis;
@@ -276,11 +276,12 @@ void opcontrol() {
         } else {
             descore.set_value(true);
         }
-        if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)){
+        if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)){
             matchLoaderIsActivated = !matchLoaderIsActivated;
             matchLoaderActivate(matchLoaderIsActivated);
         }
         if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)){
+        if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)){
             midgoalActivated = !midgoalActivated;
             midgoal.set_value(midgoalActivated);
         }

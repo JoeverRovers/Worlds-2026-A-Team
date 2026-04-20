@@ -34,7 +34,7 @@ extern pros::adi::DigitalOut descore2;
 extern pros::adi::DigitalOut scorePistons;
 extern pros::adi::DigitalOut matchLoader;
 extern pros::adi::DigitalOut sunroof;
-extern pros::adi::DigitalOut blockerPistons;
+extern pros::adi::DigitalOut odomLift;
 extern pros::adi::DigitalOut midgoal;
 
 // --- Drivetrain & Odometry ---

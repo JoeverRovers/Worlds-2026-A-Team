@@ -17,7 +17,7 @@ pros::adi::DigitalOut descore2('B');
 pros::adi::DigitalOut midgoal('D');
 pros::adi::DigitalOut matchLoader('G');
 pros::adi::DigitalOut sunroof('A');
-pros::adi::DigitalOut blockerPistons('H');
+pros::adi::DigitalOut odomLift('H');
 pros::adi::DigitalOut scorePistons('E'); //placeholder
 
 // eason wang is athleticer than chris
@@ -128,9 +128,7 @@ void scoreMid() {
 //     doubleParkPistons.set_value(isActivated);
 // }
 
-void blocker(bool isActivated) {
-    blockerPistons.set_value(isActivated);
-}
+
 
 void intakeStop() {
     // holder.set_value(false);

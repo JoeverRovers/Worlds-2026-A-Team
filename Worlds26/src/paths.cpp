@@ -8,42 +8,41 @@ namespace Paths {
 
 
 void rightSeven () {
-    // sunroof.set_value(false);
-    // scorePistons.set_value(true);
-    // setPoleError(2.5);
-    // chassis.setPose(-46, -13, 90);
-    // forceLocalize(sensData[1]);
+    sunroof.set_value(false);
+    scorePistons.set_value(true);
+    setPoleError(2.5);
+    chassis.setPose(-46, -13, 90);
+    forceLocalize(sensData[1]);
 
-    // intake();
+    intake();
 
-    // chassis.moveToPose(-25, -21, 140, 3000, {.minSpeed=70, .earlyExitRange = 2}, true);
-    // chassis.waitUntil(19);
-    // matchLoaderActivate(true);
-    // chassis.turnToPoint(-48, -48, 1000, {.forwards=true, .minSpeed=20, .earlyExitRange=5}, false);
-    // matchLoaderActivate(false);
-    // chassis.moveToPoint(-48, -45, 3000, {.forwards = true, .minSpeed=20, .earlyExitRange=5}, true);
-    // chassis.turnToHeading(270, 2000, {.minSpeed=20}, false);
-    // pros::delay(100);
-    // forceLocalize(sensData[0]);
-    // forceLocalize(sensData[2]);
+    chassis.moveToPose(-25, -21, 140, 3000, {.minSpeed=70, .earlyExitRange = 2}, true);
+    chassis.waitUntil(19);
+    matchLoaderActivate(true);
+    chassis.turnToPoint(-48, -48, 1000, {.forwards=true, .minSpeed=20, .earlyExitRange=5}, false);
+    matchLoaderActivate(false);
+    chassis.moveToPoint(-48, -45, 3000, {.forwards = true, .minSpeed=20, .earlyExitRange=5}, true);
+    chassis.turnToHeading(270, 2000, {.minSpeed=20}, false);
+    pros::delay(100);
+    forceLocalize(sensData[0]);
+    forceLocalize(sensData[2]);
 
-    // matchLoaderActivate(true);
-    // chassis.moveToPoint(-58.8, -49.5, 800, {.forwards = true, .maxSpeed=70}, false);
-    // chassis.moveToPoint(-59.1, -49.5, 200, {.forwards = true, .maxSpeed=70}, false);
-    // chassis.waitUntilDone();
-    // forceLocalize(sensData[0]);
-    // forceLocalize(sensData[2]);
-    // chassis.turnToHeading(270, 1000, {.minSpeed=20}, false);
+    matchLoaderActivate(true);
+    chassis.moveToPoint(-58.8, -49.5, 800, {.forwards = true, .maxSpeed=70}, false);
+    chassis.moveToPoint(-59.1, -49.5, 200, {.forwards = true, .maxSpeed=70}, false);
+    chassis.waitUntilDone();
+    forceLocalize(sensData[0]);
+    forceLocalize(sensData[2]);
+    chassis.turnToHeading(270, 1000, {.minSpeed=20}, false);
 
-    // chassis.moveToPoint(-30, -48, 2000, {.forwards = false, .minSpeed=60}, false);
-    // outtake();
-    // pros::delay(100);
-    // score();
-    // matchLoaderActivate(false);
-    // pros::delay(1200);
-    // forceLocalize(sensData[0]);
-    // forceLocalize(sensData[2]);
-    chassis.setPose(-30, -48,-90);
+    chassis.moveToPoint(-30, -48, 2000, {.forwards = false, .minSpeed=60}, false);
+    outtake();
+    pros::delay(100);
+    score();
+    matchLoaderActivate(false);
+    pros::delay(1200);
+    forceLocalize(sensData[0]);
+    forceLocalize(sensData[2]);
     chassis.moveToPoint(-36, -63, 3000, {.forwards = true, .minSpeed=20, .earlyExitRange=2}, false);
     chassis.turnToHeading(85, 1000, {.minSpeed=20, .earlyExitRange=2}, false);
     chassis.moveToPoint(-14, -61.0, 2000, {.forwards = false, .minSpeed=50}, false);

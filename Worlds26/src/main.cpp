@@ -171,10 +171,10 @@ void autonomous() {
 
 
     // Paths::rightTry();
-    Paths::leftFourThree();
+    //Paths::leftFourThree();
     //Paths::leftSeven();
     //Paths::leftSideElims();
-    // Paths::rightSeven();
+    //Paths::rightSeven();
     //Paths::rightSAWP();
     //Paths::leftFour();
     //Paths::rightFourThree();
@@ -206,6 +206,7 @@ void autonomous() {
 
 // teleop
 void opcontrol() {
+    
     odomLift.set_value(true);
     sunroof.set_value(false);
     bool descoreIsActivated = false;
@@ -280,7 +281,6 @@ void opcontrol() {
             matchLoaderIsActivated = !matchLoaderIsActivated;
             matchLoaderActivate(matchLoaderIsActivated);
         }
-        if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)){
         if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)){
             midgoalActivated = !midgoalActivated;
             midgoal.set_value(midgoalActivated);

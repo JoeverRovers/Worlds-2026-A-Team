@@ -124,6 +124,11 @@ void scoreMid() {
     scoreMotor.move(-127);
 }
 
+void scoreMidSlow() {
+    liftMotor.move(127);
+    scoreMotor.move(-50);
+}
+
 // void doublePark(bool isActivated) {
 //     doubleParkPistons.set_value(isActivated);
 // }

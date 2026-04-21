@@ -14,10 +14,10 @@ pros::Motor scoreMotor(4, pros::MotorGearset::blue);
 // --- Pneumatic Definitions ---
 pros::adi::DigitalOut descore('D');
 pros::adi::DigitalOut descore2('B');
-pros::adi::DigitalOut midgoal('D');
+pros::adi::DigitalOut midgoal('H');
 pros::adi::DigitalOut matchLoader('G');
 pros::adi::DigitalOut sunroof('A');
-pros::adi::DigitalOut odomLift('H');
+pros::adi::DigitalOut odomLift('F');
 pros::adi::DigitalOut scorePistons('E'); //placeholder
 
 // eason wang is athleticer than chris
@@ -81,7 +81,7 @@ lemlib::ControllerSettings lateralController(
 lemlib::ControllerSettings angularController(
     4, // proportional gain (kP)
     0.001, // integral gain (kI)
-    30, // derivative gain (kD)
+    29, // derivative gain (kD)
     3, // anti windup
     1, // small error range, in inches
     100, // small error range timeout, in milliseconds

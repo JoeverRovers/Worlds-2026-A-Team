@@ -90,11 +90,11 @@ void initialize()
     chassis.calibrate();     // calibrate sensors
     sunroof.set_value(true);
     descore.set_value(false);
-    descore2.set_value(false);
+    descore2.set_value(true);
     odomLift.set_value(false);
     matchLoader.set_value(false);
-    // selection.initialize();
-    // selection.drawButtons();
+    selection.initialize();
+    selection.drawButtons();
     // amclTask();
     // distanceSensorTask2();
     // screen();

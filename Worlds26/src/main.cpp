@@ -172,10 +172,10 @@ void autonomous() {
 
     // Paths::rightTry();
     //Paths::leftFourThree();
-    //Paths::leftSeven();
+    Paths::leftSeven();
     //Paths::leftSideElims();
-    //Paths::rightSeven();
-    //Paths::rightSAWP();
+    // Paths::rightSeven();
+    // Paths::rightSAWP();
     //Paths::leftFour();
     //Paths::rightFourThree();
 
@@ -280,10 +280,18 @@ void opcontrol() {
         if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)){
             matchLoaderIsActivated = !matchLoaderIsActivated;
             matchLoaderActivate(matchLoaderIsActivated);
+            if (midgoalActivated) {
+                midgoalActivated = false;
+                midgoal.set_value(midgoalActivated);
+            }
         }
         if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)){
             midgoalActivated = !midgoalActivated;
             midgoal.set_value(midgoalActivated);
+            if (matchLoaderIsActivated) {
+                matchLoaderIsActivated = false;
+                matchLoader.set_value(matchLoaderIsActivated);
+            }
         }
         if(master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)){
             descore2.set_value(true);

@@ -159,6 +159,9 @@ void autonomous() {
     } else if (selection.selectedAuton == "R43") {
         Paths::rightFourThree();
     }
+    else {
+        Paths::rightSeven();
+    }
     // chassis.setPose(0, 0, 0);
     // chassis.moveToPoint(0, 24, 10000000);
     // chassis.turnToHeading(90, 1000000);

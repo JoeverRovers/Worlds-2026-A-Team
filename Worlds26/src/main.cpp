@@ -38,7 +38,7 @@ double targetPower = 0.0;
 double slewRate = 20.0;
 int deltaTime = 20;
 int rightX = 0;
-// Selection selection;/
+Selection selection;
 
 void updateSlewRate()
 {
@@ -93,8 +93,8 @@ void initialize()
     descore2.set_value(false);
     odomLift.set_value(false);
     matchLoader.set_value(false);
-    // selection.initialize();
-    // selection.drawButtons();
+    selection.initialize();
+    selection.drawButtons();
     // amclTask();
     // distanceSensorTask2();
     // screen();
@@ -144,21 +144,21 @@ void competition_initialize()
 
 //Official autonomous code that runs in comp
 void autonomous() {
-    // if (selection.selectedAuton == "SAWP") {
-    //     Paths::rightSAWP();
-    // } else if (selection.selectedAuton == "L7") {
-    //     Paths::leftSeven();
-    // } else if (selection.selectedAuton == "R7") {
-    //     Paths::rightSeven();
-    // } else if (selection.selectedAuton == "L4") {
-    //     Paths::leftFour();
-    // } else if (selection.selectedAuton == "R4") {
-    //     Paths::rightFour();
-    // } else if (selection.selectedAuton == "L43") {
-    //     Paths::leftFourThree();
-    // } else if (selection.selectedAuton == "R43") {
-    //     Paths::rightFourThree();
-    // }
+    if (selection.selectedAuton == "SAWP") {
+        Paths::rightSAWP();
+    } else if (selection.selectedAuton == "L7") {
+        Paths::leftSeven();
+    } else if (selection.selectedAuton == "R7") {
+        Paths::rightSeven();
+    } else if (selection.selectedAuton == "L4") {
+        Paths::leftFour();
+    } else if (selection.selectedAuton == "R4") {
+        Paths::rightFour();
+    } else if (selection.selectedAuton == "L43") {
+        Paths::leftFourThree();
+    } else if (selection.selectedAuton == "R43") {
+        Paths::rightFourThree();
+    }
     // chassis.setPose(0, 0, 0);
     // chassis.moveToPoint(0, 24, 10000000);
     // chassis.turnToHeading(90, 1000000);

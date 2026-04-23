@@ -160,8 +160,8 @@ void autonomous() {
         Paths::rightFourThree();
     }
     else {
-        Paths::leftFourThree();
-        descore2.set_value(true);
+        Paths::rightSAWP();
+        // descore.set_value(false);
     }
     // chassis.setPose(0, 0, 0);
     // chassis.moveToPoint(0, 24, 10000000);
@@ -176,7 +176,7 @@ void autonomous() {
 
     // Paths::rightTry();
     //Paths::leftFourThree();
-    //Paths::leftSeven();
+    // Paths::leftSeven();
     //Paths::leftSideElims();
     // Paths::rightSeven();
     // Paths::rightSAWP();

@@ -20,7 +20,7 @@ void rightSeven () {
     chassis.waitUntil(19);
     matchLoaderActivate(true);
     chassis.turnToPoint(-48, -48, 1000, {.forwards=true, .minSpeed=20, .earlyExitRange=5}, false);
-    matchLoaderActivate(false);
+    // matchLoaderActivate(false);
     chassis.moveToPoint(-48, -45, 3000, {.forwards = true, .minSpeed=20, .earlyExitRange=5}, true);
     chassis.turnToHeading(270, 2000, {.minSpeed=20}, false);
     pros::delay(100);
@@ -293,7 +293,7 @@ void rightSAWP() {
     forceLocalize(sensData[1]);
     forceLocalize(sensData[2]);
 
-    chassis.moveToPoint(48, 43, 1500, {.forwards=true, .maxSpeed=90, .minSpeed = 20}, false);
+    chassis.moveToPoint(48, 42, 1500, {.forwards=true, .maxSpeed=90, .minSpeed = 20}, false);
     forceLocalize(sensData[2]);
     matchLoaderActivate(true);
     chassis.turnToHeading(90, 1000, {.minSpeed=5, .earlyExitRange=2}, false);
@@ -302,18 +302,18 @@ void rightSAWP() {
     forceLocalize(sensData[0]);
     forceLocalize(sensData[2]);
 
-    chassis.moveToPoint(66, 48, 700, {.forwards = true, .maxSpeed=70}, false);
-    chassis.moveToPoint(67, 48, 200, {.forwards = true, .maxSpeed=70}, false);  
+    chassis.moveToPoint(66, 48, 700, {.forwards = true, .maxSpeed=60}, false);
+    chassis.moveToPoint(67, 48, 200, {.forwards = true, .maxSpeed=60}, false);  
 
     chassis.waitUntilDone();
     forceLocalize(sensData[0]);
     forceLocalize(sensData[2]);
-    chassis.turnToHeading(90, 200, {.minSpeed=20}, false);
+    chassis.turnToHeading(90, 200, {.minSpeed=25}, false);
     forceLocalize(sensData[0]);
     forceLocalize(sensData[2]);
 
     scorePistons.set_value(true);
-    chassis.moveToPoint(29.5, 48.25, 2000, {.forwards = false, .minSpeed=60}, false);
+    chassis.moveToPoint(29.0, 48.2, 2000, {.forwards = false, .minSpeed=65}, false);
     forceLocalize(sensData[0]);
     forceLocalize(sensData[2]);
     score();
@@ -321,16 +321,16 @@ void rightSAWP() {
     matchLoaderActivate(false);
     intake();
 
-    chassis.moveToPoint(42, 48, 2000, {.forwards = true, .minSpeed=20, .earlyExitRange=2}, false);
-    chassis.turnToPoint(24, 23, 1000, {.forwards=true, .minSpeed=20, .earlyExitRange=2}, false);
-    chassis.moveToPoint(24, 23, 2000, {.forwards=true, .minSpeed=20, .earlyExitRange=2}, true);
+    chassis.moveToPoint(42, 48, 2000, {.forwards = true, .minSpeed=30, .earlyExitRange=2}, false);
+    chassis.turnToPoint(24, 23, 1000, {.forwards=true, .minSpeed=30, .earlyExitRange=2}, false);
+    chassis.moveToPoint(24, 23, 2000, {.forwards=true, .minSpeed=30, .earlyExitRange=2}, true);
     chassis.waitUntil(13);
     matchLoaderActivate(true);
-    chassis.turnToPoint(23, -20, 1000, {.forwards=true, .minSpeed=20, .earlyExitRange=2}, false);
+    chassis.turnToPoint(23, -20, 1000, {.forwards=true, .minSpeed=30, .earlyExitRange=2}, false);
     forceLocalize(sensData[0]);
 
     matchLoaderActivate(false);
-    chassis.moveToPoint(26, -18, 2000, {.forwards=true, .minSpeed=20, .earlyExitRange=2}, true);
+    chassis.moveToPoint(26, -18, 2000, {.forwards=true, .minSpeed=30, .earlyExitRange=2}, true);
     chassis.waitUntil(20);
     matchLoaderActivate(true);
     
@@ -350,8 +350,8 @@ void rightSAWP() {
     forceLocalize(sensData[2]);
 
     //matchLoaderActivate(true);
-    chassis.moveToPoint(66.5, -48, 1200, {.forwards = true, .maxSpeed=55}, false);
-    chassis.moveToPoint(69, -48, 400, {.forwards = true, .maxSpeed=55}, false);
+    chassis.moveToPoint(66.5, -48, 1200, {.forwards = true, .maxSpeed=50}, false);
+    chassis.moveToPoint(69, -48, 400, {.forwards = true, .maxSpeed=50}, false);
     chassis.waitUntilDone();
     forceLocalize(sensData[1]);
     forceLocalize(sensData[2]);
@@ -363,10 +363,12 @@ void rightSAWP() {
     chassis.turnToPoint(11, -11, 1000, {.forwards=false, .minSpeed=20, .earlyExitRange=2}, false);
     scorePistons.set_value(false);
     chassis.moveToPoint(18, -18, 2000, {.forwards=false, .minSpeed=20, .earlyExitRange=2}, false);
-    chassis.moveToPoint(10.5, -11.5, 500, {.forwards = false, .minSpeed=20}, false);
+    chassis.moveToPoint(11, - 11, 500, {.forwards = false, .minSpeed=20}, false);
     
     score();
+    matchLoaderActivate(false);
     pros::delay(1000);
+    
 }
 
 // void rightPush() {
